@@ -15,14 +15,14 @@ export function Badge({
   className,
   ...props
 }: BadgeProps) {
-  // Borderless monochrome styles
+  // Crisp outlined monochrome styles
   const variantStyles = {
-    default: "bg-neutral-900 text-neutral-300",
-    white: "bg-white text-black font-semibold",
-    cyan: "bg-neutral-900 text-white",
-    emerald: "bg-neutral-900 text-neutral-200",
-    indigo: "bg-neutral-900 text-neutral-300",
-    outline: "bg-neutral-900/50 text-neutral-400",
+    default: "bg-neutral-900 text-neutral-300 border border-neutral-800",
+    white: "bg-white text-black border border-white font-semibold",
+    cyan: "bg-neutral-900 text-white border border-neutral-700",
+    emerald: "bg-neutral-900 text-neutral-200 border border-neutral-700",
+    indigo: "bg-neutral-900 text-neutral-300 border border-neutral-800",
+    outline: "bg-transparent text-neutral-400 border border-neutral-800",
   };
 
   const sizeStyles = {

@@ -30,10 +30,10 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200 px-4 sm:px-6 lg:px-8 pt-4">
       <div
-        className={`max-w-6xl mx-auto rounded-xl transition-all duration-200 ${
+        className={`max-w-6xl mx-auto rounded-xl transition-all duration-200 border ${
           isScrolled
-            ? "bg-[#0d0d0d]/95 backdrop-blur-xl shadow-2xl shadow-black py-3 px-5"
-            : "bg-[#0d0d0d]/80 backdrop-blur-md py-3.5 px-6"
+            ? "bg-[#0a0a0a]/95 backdrop-blur-xl border-neutral-800 shadow-2xl shadow-black py-3 px-5"
+            : "bg-[#0a0a0a]/70 backdrop-blur-md border-neutral-850 py-3.5 px-6"
         }`}
       >
         <div className="flex items-center justify-between">
@@ -42,7 +42,7 @@ export function Navbar() {
             href="/"
             className="group flex items-center gap-3 focus:outline-none"
           >
-            <div className="w-9 h-9 rounded-lg bg-neutral-900 flex items-center justify-center text-white group-hover:bg-neutral-800 transition-colors">
+            <div className="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white group-hover:border-neutral-700 transition-colors">
               <Terminal className="w-4 h-4" />
             </div>
             <div>
@@ -95,7 +95,7 @@ export function Navbar() {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden pt-3 pb-2 mt-3 space-y-1">
+          <div className="md:hidden pt-3 pb-2 border-t border-neutral-800 mt-3 space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}

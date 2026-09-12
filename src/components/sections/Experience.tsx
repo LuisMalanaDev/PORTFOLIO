@@ -9,7 +9,7 @@ import {
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20">
+    <section id="experience" className="py-20 border-b border-neutral-900">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
@@ -20,19 +20,19 @@ export function Experience() {
             Career Timeline & Background
           </h2>
           <p className="text-sm text-neutral-400">
-            Proven track record in municipal government, law enforcement IT support, freelance data management, and systems testing.
+            Proven track record in municipal government, police dispatch technology, and freelance data operations.
           </p>
         </div>
 
-        {/* Timeline Grid */}
+        {/* Timeline Grid with crisp outlines */}
         <div className="space-y-4">
           {WORK_EXPERIENCES.map((exp, idx) => (
             <div
               key={idx}
-              className={`p-6 sm:p-7 rounded-xl transition-all duration-200 ${
+              className={`p-6 sm:p-7 rounded-xl border transition-all duration-150 ${
                 exp.current
-                  ? "bg-[#111111]"
-                  : "bg-[#0d0d0d] hover:bg-[#121212]"
+                  ? "bg-neutral-950 border-neutral-600 shadow-sm"
+                  : "bg-neutral-950/80 border-neutral-800 hover:border-neutral-700"
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
@@ -66,26 +66,20 @@ export function Experience() {
                 </div>
 
                 <div className="shrink-0">
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-neutral-900 text-neutral-400">
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400">
                     {exp.type}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-3">
-                {exp.description}
-              </p>
-
-              {/* Bullets */}
-              <div className="space-y-1.5 pt-2">
+              {/* Core Bullets - Concise & High-Impact */}
+              <div className="space-y-1.5 pt-2 border-t border-neutral-900">
                 {exp.bullets.map((bullet, bIdx) => (
                   <div
                     key={bIdx}
-                    className="flex items-start gap-2 text-xs sm:text-sm text-neutral-400"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300"
                   >
-                    <span className="text-neutral-600 shrink-0 select-none font-mono">
-                      —
-                    </span>
+                    <span className="text-neutral-500 font-mono select-none">—</span>
                     <span>{bullet}</span>
                   </div>
                 ))}

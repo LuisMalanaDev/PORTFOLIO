@@ -5,7 +5,7 @@
 :root {
   --background: #050505;
   --foreground: #ededed;
-  --card-bg: #0d0d0d;
+  --card-bg: #0a0a0a;
 }
 
 html {
@@ -38,10 +38,10 @@ body {
   background: #404040;
 }
 
-/* Borderless clean panels */
+/* Crisp outlined panels */
 .glass-panel {
-  background: #0d0d0d;
-  border: none;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-panel-hover {
@@ -49,7 +49,8 @@ body {
 }
 
 .glass-panel-hover:hover {
-  background: #141414;
+  background: #111111;
+  border-color: rgba(255, 255, 255, 0.25);
   transform: translateY(-2px);
 }
 

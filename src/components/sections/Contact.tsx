@@ -39,7 +39,6 @@ export function Contact() {
     const subject = (formData.get("subject")?.toString() || "").trim();
     const message = (formData.get("message")?.toString() || "").trim();
 
-    // Client-side quick check
     if (!name || name.length < 2) {
       setState({
         success: false,
@@ -67,7 +66,7 @@ export function Contact() {
       return;
     }
 
-    // 1. Send via Web3Forms directly from the browser (bypasses server Cloudflare and emails liammalana12@gmail.com)
+    // 1. Send via Web3Forms directly from the browser
     let emailSent = false;
     try {
       const web3Data = new FormData();
@@ -91,22 +90,10 @@ export function Contact() {
     }
 
     // 2. Also trigger Server Action for local JSON backup & PostgreSQL persistence
-    let serverRes: ContactActionState;
     try {
-      serverRes = await submitInquiry({ success: false }, formData);
+      await submitInquiry({ success: false }, formData);
     } catch (err) {
-      serverRes = {
-        success: true,
-        message: "Inquiry received and processed successfully.",
-        submittedData: {
-          name,
-          email,
-          service: selectedService,
-          mailtoUrl: `mailto:${RESUME_INFO.email}?subject=${encodeURIComponent(
-            subject || "Portfolio Inquiry"
-          )}&body=${encodeURIComponent(message)}`,
-        },
-      };
+      console.warn("Server action backup:", err);
     }
 
     setState({
@@ -143,9 +130,9 @@ export function Contact() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Direct Info & Credentials */}
+          {/* Left Column: Direct Info with crisp outline */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-6 sm:p-7 rounded-xl bg-[#0d0d0d] space-y-5">
+            <div className="p-6 sm:p-7 rounded-xl bg-neutral-950 border border-neutral-800 space-y-5">
               <div>
                 <h3 className="text-lg font-bold text-white">
                   Contact Information
@@ -157,7 +144,7 @@ export function Contact() {
 
               <div className="space-y-3.5 pt-1">
                 <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-[#141414] flex items-center justify-center text-white shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
@@ -172,7 +159,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-[#141414] flex items-center justify-center text-white shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
@@ -187,7 +174,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-[#141414] flex items-center justify-center text-white shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
@@ -199,7 +186,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-[#141414] flex items-center justify-center text-white shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
                     <Building2 className="w-4 h-4" />
                   </div>
                   <div>
@@ -212,21 +199,21 @@ export function Contact() {
               </div>
 
               {/* Email note */}
-              <div className="p-3.5 rounded-lg bg-[#141414] flex items-center gap-3">
+              <div className="p-3.5 rounded-lg bg-neutral-900/60 border border-neutral-850 flex items-center gap-3">
                 <Database className="w-4 h-4 text-neutral-300 shrink-0" />
                 <div className="text-[11px] text-neutral-400">
                   <span className="font-semibold text-neutral-200 block">
                     Connected to Web3Forms
                   </span>
-                  Inquiries trigger instant notifications delivered to your Gmail inbox.
+                  Inquiries trigger instant notifications to your Gmail inbox.
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive Form */}
+          {/* Right Column: Interactive Form with crisp outline */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-xl bg-[#0d0d0d]">
+            <div className="p-6 sm:p-8 rounded-xl bg-neutral-950 border border-neutral-800">
               {state.success ? (
                 <div className="py-10 flex flex-col items-center text-center space-y-3 animate-fade-in">
                   <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center">
@@ -252,7 +239,7 @@ export function Contact() {
                     )}
                     <button
                       onClick={() => setState({ success: false })}
-                      className="px-4 py-2.5 rounded-lg text-xs font-semibold text-neutral-300 bg-neutral-900 hover:bg-neutral-800 transition-colors"
+                      className="px-4 py-2.5 rounded-lg text-xs font-semibold text-neutral-300 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 transition-colors"
                     >
                       Send Another
                     </button>
@@ -273,13 +260,13 @@ export function Contact() {
                   <input type="hidden" name="service" value={selectedService} />
 
                   {state.message && !state.success && (
-                    <div className="p-3 rounded-lg bg-neutral-900 flex items-center gap-2.5 text-xs text-neutral-200">
+                    <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center gap-2.5 text-xs text-neutral-200">
                       <AlertCircle className="w-4 h-4 shrink-0 text-white" />
                       <span>{state.message}</span>
                     </div>
                   )}
 
-                  {/* Service Selection Pills */}
+                  {/* Service Selection Pills with crisp borders */}
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 font-mono">
                       Service / Area of Interest
@@ -292,8 +279,8 @@ export function Contact() {
                           onClick={() => setSelectedService(opt)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                             selectedService === opt
-                              ? "bg-white text-black font-semibold"
-                              : "bg-[#141414] text-neutral-400 hover:text-white"
+                              ? "bg-white text-black font-semibold border border-white"
+                              : "bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700"
                           }`}
                         >
                           {opt}
@@ -302,7 +289,7 @@ export function Contact() {
                     </div>
                   </div>
 
-                  {/* Name & Email */}
+                  {/* Name & Email with crisp borders */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
                       <label
@@ -317,7 +304,7 @@ export function Contact() {
                         name="name"
                         required
                         placeholder="e.g. Maria Santos"
-                        className="w-full bg-[#141414] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:ring-1 focus:ring-neutral-700 transition-colors"
+                        className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
                       />
                     </div>
 
@@ -334,7 +321,7 @@ export function Contact() {
                         name="email"
                         required
                         placeholder="maria@example.com"
-                        className="w-full bg-[#141414] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:ring-1 focus:ring-neutral-700 transition-colors"
+                        className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
                       />
                     </div>
                   </div>
@@ -352,7 +339,7 @@ export function Contact() {
                       type="text"
                       name="subject"
                       placeholder="Web Development / IT Support Inquiry"
-                      className="w-full bg-[#141414] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:ring-1 focus:ring-neutral-700 transition-colors"
+                      className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
                     />
                   </div>
 
@@ -370,7 +357,7 @@ export function Contact() {
                       rows={4}
                       required
                       placeholder="Enter your message or project details here..."
-                      className="w-full bg-[#141414] rounded-lg p-3.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:ring-1 focus:ring-neutral-700 transition-colors resize-y"
+                      className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg p-3.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors resize-y"
                     />
                   </div>
 

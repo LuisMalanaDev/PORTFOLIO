@@ -19,7 +19,7 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
 
 export function Services() {
   return (
-    <section id="services" className="py-20">
+    <section id="services" className="py-20 border-b border-neutral-900">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
@@ -30,21 +30,21 @@ export function Services() {
             Services & Technical Capabilities
           </h2>
           <p className="text-sm text-neutral-400">
-            Practical technology solutions for front-end interfaces, computer troubleshooting, municipal data encoding, and QA testing.
+            Practical technology solutions for front-end interfaces, computer troubleshooting, and office data operations.
           </p>
         </div>
 
-        {/* Services Grid */}
+        {/* Services Grid with crisp 1px borders */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICES.map((service) => (
             <div
               key={service.id}
-              className="p-6 sm:p-7 rounded-xl bg-[#0d0d0d] flex flex-col justify-between group hover:bg-[#121212] transition-all duration-200"
+              className="p-6 sm:p-7 rounded-xl border border-neutral-800 bg-neutral-950 flex flex-col justify-between group hover:border-neutral-600 hover:bg-[#0e0e0e] transition-all duration-150"
             >
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {/* Header Icon & Title */}
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-[#141414] flex items-center justify-center">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center">
                     {SERVICE_ICONS[service.icon]}
                   </div>
                   <div>
@@ -61,16 +61,16 @@ export function Services() {
                   {service.description}
                 </p>
 
-                {/* Key Deliverables List */}
-                <div className="space-y-2 pt-1">
+                {/* Key Deliverables List - Concise */}
+                <div className="space-y-1.5 pt-1">
                   <h4 className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 font-mono">
-                    Scope & Deliverables
+                    Key Deliverables
                   </h4>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-1">
                     {service.deliverables.map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-neutral-300"
+                        className="flex items-start gap-2 text-xs text-neutral-300"
                       >
                         <span className="text-neutral-500 font-mono select-none">—</span>
                         <span>{item}</span>
@@ -81,12 +81,12 @@ export function Services() {
               </div>
 
               {/* Bottom Tech Pills & CTA */}
-              <div className="pt-5 mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="pt-4 mt-4 border-t border-neutral-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
                   {service.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#141414] text-neutral-400"
+                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-400"
                     >
                       {tech}
                     </span>
