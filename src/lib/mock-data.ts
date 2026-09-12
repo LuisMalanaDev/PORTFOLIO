@@ -68,7 +68,7 @@ export const RESUME_INFO = {
     location: "Lucena City, Quezon Province",
   },
   socialLinks: {
-    github: "https://github.com",
+    github: "https://github.com/LuisMalanaDev",
     linkedin: "https://linkedin.com",
     email: "liammalana12@gmail.com",
     phone: "tel:+63977705053",
