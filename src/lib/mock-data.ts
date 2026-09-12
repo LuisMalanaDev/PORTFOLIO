@@ -70,6 +70,7 @@ export const RESUME_INFO = {
     email: "liammalana12@gmail.com",
     phone: "tel:+63977705053",
   },
+  resumeUrl: "/Luis_Liam_Malana_Resume.pdf",
 };
 
 export const WORK_EXPERIENCES: ExperienceItem[] = [

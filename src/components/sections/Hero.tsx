@@ -8,6 +8,8 @@ import {
   Mail,
   MapPin,
   Phone,
+  Download,
+  Github,
 } from "lucide-react";
 
 export function Hero() {
@@ -46,8 +48,8 @@ export function Hero() {
             {RESUME_INFO.summary}
           </p>
 
-          {/* Location, Phone, Email Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-neutral-400 py-1">
+          {/* Location, Phone, Email, GitHub Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs sm:text-sm text-neutral-400 py-1">
             <span className="flex items-center gap-1.5 text-neutral-300">
               <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
               {RESUME_INFO.location}
@@ -68,6 +70,16 @@ export function Hero() {
               <Mail className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
               {RESUME_INFO.email}
             </a>
+            <span className="text-neutral-700 hidden sm:inline">•</span>
+            <a
+              href={RESUME_INFO.socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
+            >
+              <Github className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+              <span>GitHub</span>
+            </a>
           </div>
 
           {/* CTA Buttons with crisp border */}
@@ -81,15 +93,19 @@ export function Hero() {
             </a>
 
             <a
-              href="#experience"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-sm text-neutral-200 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 transition-all active:scale-[0.98]"
+              href="/Luis_Liam_Malana_Resume.pdf"
+              download="Luis_Liam_Malana_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-medium text-sm text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-neutral-500 transition-all active:scale-[0.98]"
             >
-              <span>Experience & Roles</span>
+              <Download className="w-4 h-4" />
+              <span>Download Resume (PDF)</span>
             </a>
 
             <a
               href="#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-medium text-sm text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-all active:scale-[0.98]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-medium text-sm text-neutral-400 hover:text-white hover:bg-neutral-900 border border-neutral-800 hover:border-neutral-700 transition-all active:scale-[0.98]"
             >
               <span>Get in Touch</span>
             </a>

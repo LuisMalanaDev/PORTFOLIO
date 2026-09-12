@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { RESUME_INFO } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/Badge";
-import { Menu, X, ArrowUpRight, Terminal } from "lucide-react";
+import { Menu, X, ArrowUpRight, Terminal, Download } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -69,10 +69,21 @@ export function Navbar() {
           </nav>
 
           {/* Right Status & Contact Action */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5">
             <Badge variant="default" dot size="sm" className="hidden lg:inline-flex">
               City of Lucena
             </Badge>
+
+            <a
+              href="/Luis_Liam_Malana_Resume.pdf"
+              download="Luis_Liam_Malana_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all active:scale-95"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </a>
 
             <a
               href="#contact"
@@ -107,6 +118,16 @@ export function Navbar() {
               </a>
             ))}
             <div className="pt-2 flex flex-col gap-2">
+              <a
+                href="/Luis_Liam_Malana_Resume.pdf"
+                download="Luis_Liam_Malana_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center py-2.5 px-4 text-xs font-medium rounded-lg bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center gap-2"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Resume (PDF)</span>
+              </a>
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}

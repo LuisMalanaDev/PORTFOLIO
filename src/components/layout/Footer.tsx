@@ -110,6 +110,17 @@ export function Footer() {
                   Contact
                 </a>
               </li>
+              <li>
+                <a
+                  href="/Luis_Liam_Malana_Resume.pdf"
+                  download="Luis_Liam_Malana_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:underline transition-colors font-medium flex items-center gap-1 mt-1"
+                >
+                  <span>Download Resume (PDF)</span>
+                </a>
+              </li>
             </ul>
           </div>
 

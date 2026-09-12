@@ -13,6 +13,9 @@ import {
   Building2,
   Database,
   ExternalLink,
+  Github,
+  Download,
+  FileText,
 } from "lucide-react";
 
 export function Contact() {
@@ -187,6 +190,24 @@ export function Contact() {
 
                 <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
                   <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
+                    <Github className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] text-neutral-400 block">GitHub Profile</span>
+                    <a
+                      href={RESUME_INFO.socialLinks.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-white hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>github.com/LuisMalanaDev</span>
+                      <ExternalLink className="w-3 h-3 text-neutral-400" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
                     <Building2 className="w-4 h-4" />
                   </div>
                   <div>
@@ -196,6 +217,20 @@ export function Contact() {
                     </span>
                   </div>
                 </div>
+              </div>
+
+              {/* Download Resume Button */}
+              <div className="pt-2 border-t border-neutral-900">
+                <a
+                  href="/Luis_Liam_Malana_Resume.pdf"
+                  download="Luis_Liam_Malana_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download Official Resume (PDF)</span>
+                </a>
               </div>
 
               {/* Email note */}

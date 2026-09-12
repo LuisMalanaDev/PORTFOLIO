@@ -5,6 +5,7 @@ import { WORK_EXPERIENCES } from "@/lib/mock-data";
 import {
   Calendar,
   MapPin,
+  Download,
 } from "lucide-react";
 
 export function Experience() {
@@ -86,6 +87,24 @@ export function Experience() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Download Resume Banner at bottom of Experience */}
+        <div className="mt-8 p-5 rounded-xl bg-neutral-950 border border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left">
+            <h4 className="text-sm font-semibold text-white">Need a copy for your hiring team?</h4>
+            <p className="text-xs text-neutral-400">Download the complete one-page resume in PDF format.</p>
+          </div>
+          <a
+            href="/Luis_Liam_Malana_Resume.pdf"
+            download="Luis_Liam_Malana_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-semibold flex items-center gap-2 transition-all active:scale-95 shrink-0"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download Resume (PDF)</span>
+          </a>
         </div>
       </div>
     </section>
