@@ -67,7 +67,7 @@ export function TechStack() {
           <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
             Areas of Expertise
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
             Skills & Technical Proficiency
           </h2>
           <p className="text-sm text-neutral-400">

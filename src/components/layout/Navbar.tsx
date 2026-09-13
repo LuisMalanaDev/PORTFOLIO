@@ -46,7 +46,7 @@ export function Navbar() {
               <Terminal className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-semibold text-sm sm:text-base tracking-tight text-white flex items-center gap-2">
+              <span className="font-display font-bold text-base sm:text-lg uppercase tracking-tight text-white flex items-center gap-2">
                 {RESUME_INFO.fullName}
               </span>
               <p className="text-[11px] text-neutral-400 hidden sm:block">

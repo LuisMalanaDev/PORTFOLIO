@@ -32,7 +32,7 @@ export function Footer() {
                 <Terminal className="w-4 h-4" />
               </div>
               <div>
-                <span className="font-bold text-sm text-white block">
+                <span className="font-display font-bold text-base uppercase tracking-tight text-white block">
                   {RESUME_INFO.fullName}
                 </span>
                 <span className="text-[11px] text-neutral-500">

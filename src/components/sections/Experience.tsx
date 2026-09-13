@@ -17,7 +17,7 @@ export function Experience() {
           <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
             Professional Experience & Education
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
             Career Timeline & Background
           </h2>
           <p className="text-sm text-neutral-400">
