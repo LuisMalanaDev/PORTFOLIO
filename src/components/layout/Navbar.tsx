@@ -2,143 +2,156 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { RESUME_INFO } from "@/lib/mock-data";
-import { Badge } from "@/components/ui/Badge";
-import { Menu, X, ArrowUpRight, Terminal, Download } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
+
+const NAV_LINKS = [
+  { name: "Home", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
+  { name: "Contact", href: "#contact" },
+];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 30);
+
+      const scrollPos = window.scrollY + 140;
+      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+        const id = NAV_LINKS[i].href.replace("#", "");
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(id);
+          break;
+        }
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Services", href: "#services" },
-    { name: "Contact", href: "#contact" },
-  ];
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200 px-4 sm:px-6 lg:px-8 pt-4">
-      <div
-        className={`max-w-6xl mx-auto rounded-xl transition-all duration-200 border ${
-          isScrolled
-            ? "bg-[#0a0a0a]/95 backdrop-blur-xl border-neutral-800 shadow-2xl shadow-black py-3 px-5"
-            : "bg-[#0a0a0a]/70 backdrop-blur-md border-neutral-850 py-3.5 px-6"
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          {/* Logo / Brand */}
-          <Link
-            href="/"
-            className="group flex items-center gap-3 focus:outline-none"
-          >
-            <div className="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white group-hover:border-neutral-700 transition-colors">
-              <Terminal className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="font-display font-bold text-base sm:text-lg uppercase tracking-tight text-white flex items-center gap-2">
-                {RESUME_INFO.fullName}
-              </span>
-              <p className="text-[11px] text-neutral-400 hidden sm:block">
-                IT Professional • City Government of Lucena
-              </p>
-            </div>
-          </Link>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#121212]/95 backdrop-blur-md border-b border-white/[0.06] py-3.5"
+          : "bg-transparent py-6"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+        {/* Brand Wordmark */}
+        <Link
+          href="/"
+          className="text-xl font-extrabold tracking-tight text-white hover:opacity-90 transition-opacity"
+        >
+          Malana<span className="text-[#f05a1a]">.</span>
+        </Link>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-            {navLinks.map((link) => (
+        {/* Center Navigation Links */}
+        <nav className="hidden md:flex items-center gap-8">
+          {NAV_LINKS.map((link) => {
+            const id = link.href.replace("#", "");
+            const isActive = activeSection === id;
+            return (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-xs lg:text-sm font-medium text-neutral-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-neutral-900 transition-colors"
+                className={`relative text-xs font-medium tracking-wide transition-colors py-1.5 ${
+                  isActive ? "text-white" : "text-[#9a9a9a] hover:text-white"
+                }`}
               >
                 {link.name}
+                {isActive && (
+                  <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#f05a1a]" />
+                )}
               </a>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Right Status & Contact Action */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            <Badge variant="default" dot size="sm" className="hidden lg:inline-flex">
-              City of Lucena
-            </Badge>
+        {/* Right Actions */}
+        <div className="hidden md:flex items-center gap-4">
+          <a
+            href="/Luis_Liam_Malana_Resume.pdf"
+            download="Luis_Liam_Malana_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Download Resume (PDF)"
+            className="p-2 text-[#a0a0a0] hover:text-white transition-colors"
+            aria-label="Download Resume PDF"
+          >
+            <Download className="w-4 h-4" />
+          </a>
 
+          <a
+            href="#contact"
+            className="px-5 py-2.5 rounded-[3px] bg-[#f05a1a] hover:bg-[#ff6b2b] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+          >
+            Let&apos;s Talk
+          </a>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden p-2 text-neutral-300 hover:text-white transition-colors"
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#181818] border-t border-white/[0.06] mt-3 px-5 py-5 space-y-3 animate-fade-in">
+          <div className="flex flex-col space-y-2">
+            {NAV_LINKS.map((link) => {
+              const id = link.href.replace("#", "");
+              const isActive = activeSection === id;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-[#f05a1a]"
+                      : "text-neutral-300 hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+          </div>
+          <div className="pt-3 border-t border-white/[0.06] flex gap-3">
             <a
               href="/Luis_Liam_Malana_Resume.pdf"
               download="Luis_Liam_Malana_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all active:scale-95"
+              className="flex-1 py-2.5 px-4 rounded-[3px] bg-[#242424] text-white text-xs font-semibold text-center"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Resume</span>
+              Download CV
             </a>
-
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-white text-black hover:bg-neutral-200 transition-all active:scale-95"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex-1 py-2.5 px-4 rounded-[3px] bg-[#f05a1a] text-white text-xs font-bold uppercase tracking-wider text-center"
             >
-              Get in Touch
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              Let&apos;s Talk
             </a>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-900 focus:outline-none"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
-
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="md:hidden pt-3 pb-2 border-t border-neutral-800 mt-3 space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-            <div className="pt-2 flex flex-col gap-2">
-              <a
-                href="/Luis_Liam_Malana_Resume.pdf"
-                download="Luis_Liam_Malana_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-center py-2.5 px-4 text-xs font-medium rounded-lg bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center gap-2"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download Resume (PDF)</span>
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-center py-2.5 px-4 text-xs font-semibold rounded-lg bg-white text-black"
-              >
-                Get in Touch
-              </a>
-            </div>
-          </div>
-        )}
-      </div>
+      )}
     </header>
   );
 }

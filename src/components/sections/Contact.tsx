@@ -11,24 +11,24 @@ import {
   CheckCircle2,
   AlertCircle,
   Building2,
-  Database,
   ExternalLink,
   Github,
   Download,
-  FileText,
 } from "lucide-react";
+
+const SERVICE_OPTIONS = [
+  "Front-End Web & Mobile Support",
+  "IT Support & Hardware Diagnostics",
+  "Data Entry & Records Management",
+  "System Testing & Documentation",
+];
 
 export function Contact() {
   const [state, setState] = useState<ContactActionState>({ success: false });
   const [isPending, setIsPending] = useState(false);
-  const [selectedService, setSelectedService] = useState<string>("Front-End Web & Mobile Support");
-
-  const serviceOptions = [
-    "Front-End Web & Mobile Support",
-    "IT Support & Hardware Diagnostics",
-    "Data Entry & Records Management",
-    "System Testing & Documentation",
-  ];
+  const [selectedService, setSelectedService] = useState<string>(
+    SERVICE_OPTIONS[0]
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -76,9 +76,15 @@ export function Contact() {
       web3Data.append("access_key", "559dc983-c1f8-4f30-9483-de6bc48c2ea6");
       web3Data.append("name", name);
       web3Data.append("email", email);
-      web3Data.append("subject", subject || `Portfolio Inquiry from ${name} (${selectedService})`);
+      web3Data.append(
+        "subject",
+        subject || `Portfolio Inquiry from ${name} (${selectedService})`
+      );
       web3Data.append("service", selectedService);
-      web3Data.append("message", `Service: ${selectedService}\nSubject: ${subject || "General"}\n\n${message}`);
+      web3Data.append(
+        "message",
+        `Service: ${selectedService}\nSubject: ${subject || "General"}\n\n${message}`
+      );
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -118,301 +124,306 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-            Get in Touch
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
-            Contact Luis Liam
-          </h2>
-          <p className="text-sm text-neutral-400">
-            Messages are automatically forwarded straight to <span className="text-white font-medium">liammalana12@gmail.com</span>.
+    <section id="contact" className="py-20 md:py-24 bg-[#121212]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        {/* Section 05 Header with Ghost Watermark */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="relative">
+            <span className="text-xs font-bold text-[#f05a1a] block mb-1.5">
+              05.
+            </span>
+            <span
+              className="pointer-events-none select-none absolute -top-2 left-0 text-6xl sm:text-7xl font-extrabold text-white/[0.03] tracking-tight whitespace-nowrap"
+              aria-hidden="true"
+            >
+              Contact
+            </span>
+            <h2 className="relative text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Get In Touch
+            </h2>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#9a9a9a] max-w-sm">
+            Messages are sent straight to{" "}
+            <span className="text-white font-semibold">{RESUME_INFO.email}</span>.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Direct Info with crisp outline */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="p-6 sm:p-7 rounded-xl bg-neutral-950 border border-neutral-800 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left Column: Direct Info */}
+          <div className="lg:col-span-5 bg-[#1a1a1a] rounded-[4px] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-bold text-white">
-                  Contact Information
+                  Contact Details
                 </h3>
-                <p className="text-xs text-neutral-400 mt-1">
-                  City Government of Lucena • Information Technology
+                <p className="text-xs text-[#9a9a9a] mt-1">
+                  {RESUME_INFO.currentWorkplace} • Information Technology
                 </p>
               </div>
 
-              <div className="space-y-3.5 pt-1">
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-[3px] bg-[#242424] flex items-center justify-center text-[#f05a1a] shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
-                    <span className="text-[11px] text-neutral-400 block">Direct Email</span>
+                  <div className="min-w-0">
+                    <span className="text-[11px] text-[#8a8a8a] block">
+                      Email
+                    </span>
                     <a
                       href={`mailto:${RESUME_INFO.email}`}
-                      className="font-medium text-white hover:underline"
+                      className="text-sm font-semibold text-white hover:text-[#f05a1a] transition-colors truncate block"
                     >
                       {RESUME_INFO.email}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-[3px] bg-[#242424] flex items-center justify-center text-[#f05a1a] shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] text-neutral-400 block">Mobile Phone</span>
+                    <span className="text-[11px] text-[#8a8a8a] block">
+                      Phone
+                    </span>
                     <a
                       href="tel:09777705053"
-                      className="font-medium text-white hover:underline"
+                      className="text-sm font-semibold text-white hover:text-[#f05a1a] transition-colors"
                     >
                       {RESUME_INFO.phone}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-[3px] bg-[#242424] flex items-center justify-center text-[#f05a1a] shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] text-neutral-400 block">Location</span>
-                    <span className="font-medium text-white">
+                    <span className="text-[11px] text-[#8a8a8a] block">
+                      Location
+                    </span>
+                    <span className="text-sm font-semibold text-white">
                       {RESUME_INFO.location}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-[3px] bg-[#242424] flex items-center justify-center text-[#f05a1a] shrink-0">
                     <Github className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] text-neutral-400 block">GitHub Profile</span>
+                    <span className="text-[11px] text-[#8a8a8a] block">
+                      GitHub
+                    </span>
                     <a
                       href={RESUME_INFO.socialLinks.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-white hover:underline inline-flex items-center gap-1"
+                      className="text-sm font-semibold text-white hover:text-[#f05a1a] transition-colors inline-flex items-center gap-1"
                     >
                       <span>github.com/LuisMalanaDev</span>
-                      <ExternalLink className="w-3 h-3 text-neutral-400" />
+                      <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-neutral-300">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-[3px] bg-[#242424] flex items-center justify-center text-[#f05a1a] shrink-0">
                     <Building2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] text-neutral-400 block">Current Workplace</span>
-                    <span className="font-medium text-white">
+                    <span className="text-[11px] text-[#8a8a8a] block">
+                      Current Workplace
+                    </span>
+                    <span className="text-sm font-semibold text-white">
                       {RESUME_INFO.currentWorkplace}
                     </span>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Download Resume Button */}
-              <div className="pt-2 border-t border-neutral-900">
-                <a
-                  href="/Luis_Liam_Malana_Resume.pdf"
-                  download="Luis_Liam_Malana_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Official Resume (PDF)</span>
-                </a>
-              </div>
-
-              {/* Email note */}
-              <div className="p-3.5 rounded-lg bg-neutral-900/60 border border-neutral-850 flex items-center gap-3">
-                <Database className="w-4 h-4 text-neutral-300 shrink-0" />
-                <div className="text-[11px] text-neutral-400">
-                  <span className="font-semibold text-neutral-200 block">
-                    Connected to Web3Forms
-                  </span>
-                  Inquiries trigger instant notifications to your Gmail inbox.
-                </div>
-              </div>
+            <div className="pt-4 border-t border-white/[0.06]">
+              <a
+                href="/Luis_Liam_Malana_Resume.pdf"
+                download="Luis_Liam_Malana_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-4 rounded-[3px] bg-[#242424] hover:bg-[#f05a1a] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Resume (PDF)</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Interactive Form with crisp outline */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-xl bg-neutral-950 border border-neutral-800">
-              {state.success ? (
-                <div className="py-10 flex flex-col items-center text-center space-y-3 animate-fade-in">
-                  <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    Message Sent Successfully!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-300 max-w-md leading-relaxed">
-                    {state.message}
-                  </p>
+          {/* Right Column: Interactive Form */}
+          <div className="lg:col-span-7 bg-[#1a1a1a] rounded-[4px] p-6 sm:p-8">
+            {state.success ? (
+              <div className="py-12 flex flex-col items-center text-center space-y-4 animate-fade-in">
+                <div className="w-14 h-14 rounded-full bg-[#f05a1a] text-white flex items-center justify-center">
+                  <CheckCircle2 className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-bold text-white">
+                  Message Sent Successfully!
+                </h3>
+                <p className="text-sm text-[#a0a0a0] max-w-md leading-relaxed">
+                  {state.message}
+                </p>
 
-                  <div className="pt-3 flex flex-wrap justify-center gap-2">
-                    {state.submittedData?.mailtoUrl && (
-                      <a
-                        href={state.submittedData.mailtoUrl}
-                        className="px-4 py-2.5 rounded-lg text-xs font-semibold text-black bg-white hover:bg-neutral-200 transition-colors flex items-center gap-1.5"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Open in Email App</span>
-                        <ExternalLink className="w-3 h-3 ml-0.5" />
-                      </a>
-                    )}
-                    <button
-                      onClick={() => setState({ success: false })}
-                      className="px-4 py-2.5 rounded-lg text-xs font-semibold text-neutral-300 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 transition-colors"
+                <div className="pt-2 flex flex-wrap justify-center gap-3">
+                  {state.submittedData?.mailtoUrl && (
+                    <a
+                      href={state.submittedData.mailtoUrl}
+                      className="px-5 py-2.5 rounded-[3px] text-xs font-bold uppercase tracking-wider text-white bg-[#f05a1a] hover:bg-[#ff6b2b] transition-colors inline-flex items-center gap-1.5"
                     >
-                      Send Another
-                    </button>
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open Email App</span>
+                    </a>
+                  )}
+                  <button
+                    onClick={() => setState({ success: false })}
+                    className="px-5 py-2.5 rounded-[3px] text-xs font-bold uppercase tracking-wider text-white bg-[#242424] hover:bg-[#2f2f2f] transition-colors cursor-pointer"
+                  >
+                    Send Another
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <input
+                  type="text"
+                  name="company_url"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
+                <input type="hidden" name="service" value={selectedService} />
+
+                {state.message && !state.success && (
+                  <div className="p-3.5 rounded-[3px] bg-[#242424] border-l-2 border-[#f05a1a] flex items-center gap-2.5 text-xs text-neutral-200">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-[#f05a1a]" />
+                    <span>{state.message}</span>
+                  </div>
+                )}
+
+                {/* Service Selection */}
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#9a9a9a] block">
+                    Area of Interest
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <button
+                        type="button"
+                        key={opt}
+                        onClick={() => setSelectedService(opt)}
+                        className={`px-3.5 py-2 rounded-[3px] text-xs font-medium transition-colors cursor-pointer ${
+                          selectedService === opt
+                            ? "bg-[#f05a1a] text-white font-semibold"
+                            : "bg-[#242424] text-[#a0a0a0] hover:text-white hover:bg-[#2c2c2c]"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Honeypot field */}
-                  <input
-                    type="text"
-                    name="company_url"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    className="hidden"
-                    aria-hidden="true"
-                  />
 
-                  <input type="hidden" name="service" value={selectedService} />
-
-                  {state.message && !state.success && (
-                    <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center gap-2.5 text-xs text-neutral-200">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-white" />
-                      <span>{state.message}</span>
-                    </div>
-                  )}
-
-                  {/* Service Selection Pills with crisp borders */}
+                {/* Name & Email */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 font-mono">
-                      Service / Area of Interest
-                    </label>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {serviceOptions.map((opt) => (
-                        <button
-                          type="button"
-                          key={opt}
-                          onClick={() => setSelectedService(opt)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                            selectedService === opt
-                              ? "bg-white text-black font-semibold border border-white"
-                              : "bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700"
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Name & Email with crisp borders */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label
-                        htmlFor="name"
-                        className="text-xs font-medium text-neutral-300"
-                      >
-                        Your Name *
-                      </label>
-                      <input
-                        id="name"
-                        type="text"
-                        name="name"
-                        required
-                        placeholder="e.g. Maria Santos"
-                        className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label
-                        htmlFor="email"
-                        className="text-xs font-medium text-neutral-300"
-                      >
-                        Email Address *
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        name="email"
-                        required
-                        placeholder="maria@example.com"
-                        className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Subject */}
-                  <div className="space-y-1">
                     <label
-                      htmlFor="subject"
+                      htmlFor="name"
                       className="text-xs font-medium text-neutral-300"
                     >
-                      Subject
+                      Your Name *
                     </label>
                     <input
-                      id="subject"
+                      id="name"
                       type="text"
-                      name="subject"
-                      placeholder="Web Development / IT Support Inquiry"
-                      className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
+                      name="name"
+                      required
+                      placeholder="e.g. Maria Santos"
+                      className="w-full bg-[#141414] border border-white/[0.08] rounded-[3px] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#f05a1a] transition-colors"
                     />
                   </div>
 
-                  {/* Message */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <label
-                      htmlFor="message"
+                      htmlFor="email"
                       className="text-xs font-medium text-neutral-300"
                     >
-                      Message *
+                      Email Address *
                     </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
+                    <input
+                      id="email"
+                      type="email"
+                      name="email"
                       required
-                      placeholder="Enter your message or project details here..."
-                      className="w-full bg-[#0a0a0a] border border-neutral-800 rounded-lg p-3.5 text-xs sm:text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors resize-y"
+                      placeholder="maria@example.com"
+                      className="w-full bg-[#141414] border border-white/[0.08] rounded-[3px] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#f05a1a] transition-colors"
                     />
                   </div>
+                </div>
 
-                  {/* Submit Button */}
-                  <div className="pt-1">
-                    <button
-                      type="submit"
-                      disabled={isPending}
-                      className="w-full py-3 px-5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>{isPending ? "Delivering Message..." : "Send Message to Luis Liam"}</span>
-                    </button>
-                    <p className="text-[11px] text-center text-neutral-500 mt-2">
-                      Delivered directly to <strong className="text-neutral-300">liammalana12@gmail.com</strong>.
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
+                {/* Subject */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="subject"
+                    className="text-xs font-medium text-neutral-300"
+                  >
+                    Subject
+                  </label>
+                  <input
+                    id="subject"
+                    type="text"
+                    name="subject"
+                    placeholder="Web Development / IT Support Inquiry"
+                    className="w-full bg-[#141414] border border-white/[0.08] rounded-[3px] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#f05a1a] transition-colors"
+                  />
+                </div>
+
+                {/* Message */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="message"
+                    className="text-xs font-medium text-neutral-300"
+                  >
+                    Message *
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    required
+                    placeholder="Tell me about your project or role..."
+                    className="w-full bg-[#141414] border border-white/[0.08] rounded-[3px] p-4 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#f05a1a] transition-colors resize-y"
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    disabled={isPending}
+                    className="w-full py-3.5 px-6 rounded-[3px] bg-[#f05a1a] hover:bg-[#ff6b2b] text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>
+                      {isPending
+                        ? "Sending Message..."
+                        : "Send Message"}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </div>

@@ -2,109 +2,100 @@
 
 import React from "react";
 import { WORK_EXPERIENCES } from "@/lib/mock-data";
-import {
-  Calendar,
-  MapPin,
-  Download,
-} from "lucide-react";
+import { Calendar, MapPin, Download } from "lucide-react";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 border-b border-neutral-900">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-            Professional Experience & Education
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
-            Career Timeline & Background
-          </h2>
-          <p className="text-sm text-neutral-400">
-            Proven track record in municipal government, police dispatch technology, and freelance data operations.
-          </p>
-        </div>
-
-        {/* Timeline Grid with crisp outlines */}
-        <div className="space-y-4">
-          {WORK_EXPERIENCES.map((exp, idx) => (
-            <div
-              key={idx}
-              className={`p-6 sm:p-7 rounded-xl border transition-all duration-150 ${
-                exp.current
-                  ? "bg-neutral-950 border-neutral-600 shadow-sm"
-                  : "bg-neutral-950/80 border-neutral-800 hover:border-neutral-700"
-              }`}
+    <section id="experience" className="py-20 md:py-24 bg-[#121212]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        {/* Section 03 Header with Ghost Watermark */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="relative">
+            <span className="text-xs font-bold text-[#f05a1a] block mb-1.5">
+              03.
+            </span>
+            <span
+              className="pointer-events-none select-none absolute -top-2 left-0 text-6xl sm:text-7xl font-extrabold text-white/[0.03] tracking-tight whitespace-nowrap"
+              aria-hidden="true"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base sm:text-lg font-bold text-white">
-                      {exp.role}
-                    </h3>
-                    {exp.current && (
-                      <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-white text-black">
-                        Current Role
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-400">
-                    <span className="font-medium text-neutral-200">
-                      {exp.company}
-                    </span>
-                    <span className="text-neutral-600">•</span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-neutral-500" />
-                      {exp.location}
-                    </span>
-                    <span className="text-neutral-600">•</span>
-                    <span className="flex items-center gap-1 font-mono text-neutral-300">
-                      <Calendar className="w-3 h-3 text-neutral-500" />
-                      {exp.period}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="shrink-0">
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400">
-                    {exp.type}
-                  </span>
-                </div>
-              </div>
-
-              {/* Core Bullets - Concise & High-Impact */}
-              <div className="space-y-1.5 pt-2 border-t border-neutral-900">
-                {exp.bullets.map((bullet, bIdx) => (
-                  <div
-                    key={bIdx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300"
-                  >
-                    <span className="text-neutral-500 font-mono select-none">—</span>
-                    <span>{bullet}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Download Resume Banner at bottom of Experience */}
-        <div className="mt-8 p-5 rounded-xl bg-neutral-950 border border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left">
-            <h4 className="text-sm font-semibold text-white">Need a copy for your hiring team?</h4>
-            <p className="text-xs text-neutral-400">Download the complete one-page resume in PDF format.</p>
+              Experience
+            </span>
+            <h2 className="relative text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Experience
+            </h2>
           </div>
+
           <a
             href="/Luis_Liam_Malana_Resume.pdf"
             download="Luis_Liam_Malana_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-semibold flex items-center gap-2 transition-all active:scale-95 shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-[3px] bg-[#202020] hover:bg-[#f05a1a] text-neutral-200 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Download Resume (PDF)</span>
+            <span>Download Resume</span>
           </a>
+        </div>
+
+        {/* Clean 2-Column Matte Charcoal Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {WORK_EXPERIENCES.map((exp, idx) => (
+            <div
+              key={idx}
+              className={`p-6 sm:p-7 rounded-[4px] bg-[#1a1a1a] transition-colors hover:bg-[#1f1f1f] flex flex-col justify-between space-y-4 ${
+                exp.current ? "border-l-[3px] border-[#f05a1a]" : "border-l-[3px] border-transparent"
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[2px] ${
+                      exp.current
+                        ? "bg-[#f05a1a] text-white"
+                        : "bg-[#242424] text-[#a0a0a0]"
+                    }`}
+                  >
+                    {exp.current ? "Current Role" : exp.type}
+                  </span>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#9a9a9a]">
+                    <Calendar className="w-3.5 h-3.5 text-[#f05a1a]" />
+                    {exp.period}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                    {exp.role}
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#9a9a9a] mt-1">
+                    <span className="text-neutral-200 font-medium">
+                      {exp.company}
+                    </span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-[#777777]" />
+                      {exp.location}
+                    </span>
+                  </div>
+                </div>
+
+                <ul className="space-y-1.5 pt-2 border-t border-white/[0.06]">
+                  {exp.bullets.map((bullet, bIdx) => (
+                    <li
+                      key={bIdx}
+                      className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#b0b0b0] leading-relaxed"
+                    >
+                      <span className="text-[#f05a1a] font-bold select-none">
+                        •
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -60,72 +60,73 @@ export function TechStack() {
   const [activeTab, setActiveTab] = useState<number>(0);
 
   return (
-    <section id="skills" className="py-20 border-b border-neutral-900">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-            Areas of Expertise
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
-            Skills & Technical Proficiency
-          </h2>
-          <p className="text-sm text-neutral-400">
-            Key capabilities across web engineering, IT technical support, and office data operations.
-          </p>
-        </div>
-
-        {/* Category Selector Tabs with crisp outlines */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {SKILL_CATEGORIES.map((category, idx) => (
-            <button
-              key={category.title}
-              onClick={() => setActiveTab(idx)}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
-                activeTab === idx
-                  ? "bg-white text-black font-semibold border border-white"
-                  : "bg-neutral-950 border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700"
-              }`}
+    <section id="skills" className="py-20 md:py-24 bg-[#121212]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        {/* Section 04 Header with Ghost Watermark */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="relative">
+            <span className="text-xs font-bold text-[#f05a1a] block mb-1.5">
+              04.
+            </span>
+            <span
+              className="pointer-events-none select-none absolute -top-2 left-0 text-6xl sm:text-7xl font-extrabold text-white/[0.03] tracking-tight whitespace-nowrap"
+              aria-hidden="true"
             >
-              {category.title}
-            </button>
-          ))}
-        </div>
-
-        {/* Skills Grid for Active Category with crisp outline */}
-        <div className="p-6 sm:p-8 rounded-xl bg-neutral-950 border border-neutral-800">
-          <div className="mb-6">
-            <h3 className="text-lg font-bold text-white">
-              {SKILL_CATEGORIES[activeTab].title}
-            </h3>
-            <p className="text-xs sm:text-sm text-neutral-400 mt-1">
-              {SKILL_CATEGORIES[activeTab].description}
-            </p>
+              Skills
+            </span>
+            <h2 className="relative text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Skills
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {SKILL_CATEGORIES.map((category, idx) => (
+              <button
+                key={category.title}
+                onClick={() => setActiveTab(idx)}
+                className={`px-4 py-2 rounded-[3px] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  activeTab === idx
+                    ? "bg-[#f05a1a] text-white"
+                    : "bg-[#1a1a1a] text-[#9a9a9a] hover:text-white hover:bg-[#242424]"
+                }`}
+              >
+                {category.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Skills Panel */}
+        <div className="bg-[#1a1a1a] rounded-[4px] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
+            <div>
+              <h3 className="text-lg font-bold text-white">
+                {SKILL_CATEGORIES[activeTab].title}
+              </h3>
+              <p className="text-xs text-[#9a9a9a] mt-0.5">
+                {SKILL_CATEGORIES[activeTab].description}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {SKILL_CATEGORIES[activeTab].skills.map((skill) => (
               <div
                 key={skill.name}
-                className="p-3.5 rounded-lg bg-[#0c0c0c] border border-neutral-850 hover:border-neutral-700 transition-colors flex items-center justify-between"
+                className="p-4 rounded-[3px] bg-[#141414] hover:bg-[#202020] transition-colors flex items-center gap-3.5 group"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-md bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300">
-                    {ICON_MAP[skill.icon] || <Code2 className="w-4 h-4" />}
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-semibold text-white">
-                      {skill.name}
-                    </h4>
-                    <span className="text-[11px] text-neutral-400">
-                      {skill.level}
-                    </span>
-                  </div>
+                <div className="w-9 h-9 rounded-[3px] bg-[#1f1f1f] group-hover:bg-[#f05a1a] text-[#f05a1a] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                  {ICON_MAP[skill.icon] || <Code2 className="w-4 h-4" />}
                 </div>
-
-                {skill.highlight && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                )}
+                <div className="min-w-0">
+                  <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+                    {skill.name}
+                  </h4>
+                  <span className="text-[11px] text-[#8a8a8a]">
+                    {skill.level}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
